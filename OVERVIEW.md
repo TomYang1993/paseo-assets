@@ -1,0 +1,9 @@
+Assets keeps a versioned library of the files your agents produce, so long sessions with several threads of work stay findable.
+
+Every interactive agent gets two tools, `save_asset` and `list_assets`, and a short instruction to save deliverables such as images, video, audio, documents, reports and standalone scripts. Each save copies the file into the library as a new version, so later edits or deletions of the original never change it. Saving the same title in the same group adds a version, and identical bytes are not saved twice. The group names the thread of work, such as "landing page hero images".
+
+Open the library with the Layers button in the workspace header, or run **Open workspace assets** in the Command Center. It appears as the Assets tab in the right-hand panel. Cards are grouped by thread and show the file type and age. Filter chips show how many assets of each type match. Select a card to open its viewer in a workspace tab, then pick a version to see that snapshot, its note, the source file and the chat that made it. The scope menu switches between the current workspace, its project, and everything on the host.
+
+Requires Paseo 0.20.3 or later. Image thumbnails use sips on macOS and ffmpeg elsewhere; video thumbnails need ffmpeg on the daemon's path. Without them, cards show a file-type icon. Markdown and text cards show an excerpt. The viewer plays browser-supported video and audio up to 96 MiB. Use Open for larger files or other codecs.
+
+Saved copies live on the daemon machine in `$PASEO_HOME/plugin-data/assets/`, which defaults to `~/.paseo/plugin-data/assets/`. The plugin sends nothing to any outside service itself. Tool results, which include asset titles, groups and file paths, go to the agent's model provider like any other tool output. Assets cannot be deleted from the panel yet; remove them from that folder and its `index.json`.

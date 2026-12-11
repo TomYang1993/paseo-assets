@@ -1,0 +1,44 @@
+{
+  "name": "paseo-assets",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Versioned library of the images, video, docs and code your agents produce, grouped by thread of work",
+  "license": "MIT",
+  "author": "Tom Yang",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TomYang1993/paseo-assets.git"
+  },
+  "keywords": [
+    "paseo",
+    "paseo-plugin",
+    "assets",
+    "versioning"
+  ],
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "index.client.tsx",
+    "index.server.ts",
+    "client/",
+    "server/",
+    "shared/",
+    "LICENSE",
+    "README.md",
+    "media/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test server/store.test.mjs"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.20.3",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/react": "~19.2.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  }
+}

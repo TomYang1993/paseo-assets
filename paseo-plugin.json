@@ -1,0 +1,11 @@
+{
+  "id": "assets",
+  "name": "Assets",
+  "description": "Versioned library of the images, video, docs and code your agents produce, grouped by thread of work",
+  "media": [
+    "media/screenshot.png"
+  ],
+  "requirements": {
+    "paseo": ">=0.20.3"
+  }
+}
