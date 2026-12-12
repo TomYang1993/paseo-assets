@@ -1,7 +1,7 @@
 {
   "name": "paseo-assets",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Versioned library of the images, video, docs and code your agents produce, grouped by thread of work",
   "license": "MIT",
   "author": "Tom Yang",

@@ -29,6 +29,22 @@ export default function contribute(client: PluginClientContext) {
     if (u.kind === "upsert") addButton(u.workspace.id);
     else { buttons.get(u.id)?.remove(); buttons.delete(u.id); }
   });
-  client.paseo.workspaces.list().then(r => r.entries.forEach(w => addButton(w.id)), () => {});
-  return () => { stop(); buttons.forEach(b => b.remove()); };
+  // The list is paged and can fail while the app is still connecting, so walk every page and retry.
+  let disposed = false, timer: ReturnType<typeof setTimeout> | undefined;
+  const seed = async (attempt = 0) => {
+    try {
+      let cursor: string | undefined;
+      do {
+        const r = await client.paseo.workspaces.list({ page: { limit: 200, cursor } });
+        if (disposed) return;
+        r.entries.forEach(w => addButton(w.id));
+        cursor = r.pageInfo.hasMore ? r.pageInfo.nextCursor ?? undefined : undefined;
+      } while (cursor);
+    } catch (e) {
+      console.warn("[assets] workspace list failed", e);
+      if (!disposed) timer = setTimeout(() => seed(attempt + 1), Math.min(30000, 1000 * 2 ** attempt));
+    }
+  };
+  seed();
+  return () => { disposed = true; clearTimeout(timer); stop(); buttons.forEach(b => b.remove()); };
 }
