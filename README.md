@@ -8,6 +8,14 @@ A [Paseo](https://paseo.sh) plugin that keeps a versioned library of the files y
 
 ## Install
 
+From the [Paseo plugin registry](https://paseo.sh/plugins):
+
+```bash
+paseo plugin add tomyang1993/assets
+```
+
+Or straight from GitHub:
+
 ```bash
 paseo plugin add git:TomYang1993/paseo-assets
 ```
